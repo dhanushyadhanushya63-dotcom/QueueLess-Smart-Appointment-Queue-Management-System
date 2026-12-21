@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – QueueLess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="ql-auth-wrap">
+    <!-- Left Visual Column -->
+    <div class="ql-auth-visual">
+      <div>
+        <a class="ql-brand ql-brand-light" href="index.html">
+          <span data-ql-logo="40"></span>
+          <span>Queue<span class="ql-brand-accent">Less</span></span>
+        </a>
+        <div class="mt-5">
+          <span class="ql-hero-badge mb-3">Role-Based Access</span>
+          <h1 class="display-6 fw-bold mb-3">Skip the line.<br />Keep your time.</h1>
+          <p class="text-white-50 mb-4" style="max-width:420px;">
+            Sign in as a Customer, Service Provider, or Admin to manage digital tokens, appointment slots, and real-time queue progress.
+          </p>
+        </div>
+
+        <div class="d-flex flex-column gap-3 mt-4" style="max-width:400px;">
+          <div class="p-3 rounded-4" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);">
+            <div class="d-flex align-items-center gap-3">
+              <div class="ql-icon-box" style="background:rgba(34,211,238,0.18);color:#22d3ee;"><i class="bi bi-ticket-perforated-fill"></i></div>
+              <div>
+                <div class="fw-bold small">Instant Digital Tokens</div>
+                <div class="small text-white-50">Unique token generated per booking with capacity check.</div>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 rounded-4" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);">
+            <div class="d-flex align-items-center gap-3">
+              <div class="ql-icon-box" style="background:rgba(96,165,250,0.2);color:#93c5fd;"><i class="bi bi-broadcast"></i></div>
+              <div>
+                <div class="fw-bold small">Live Queue Tracking</div>
+                <div class="small text-white-50">Real-time sync across Customer, Provider &amp; TV screens.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="small text-white-50">
+        <i class="bi bi-shield-check text-info me-1"></i>
+        Frontend Demo Auth · Ready for Spring Security JWT integration
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="ql-auth-panel">
+      <div class="w-100" style="max-width: 470px;">
+        <div class="d-flex align-items-center justify-content-between mb-4">
+          <a href="index.html" class="text-decoration-none small fw-semibold text-muted">
+            <i class="bi bi-arrow-left me-1"></i> Back to Home
+          </a>
+          <span class="ql-live-pill"><span class="ql-live-dot"></span> Demo Ready</span>
+        </div>
+
+        <div class="ql-card p-4 p-md-5 shadow-sm">
+          <div class="d-flex gap-2 p-1 rounded-3 bg-light mb-4">
+            <button type="button" class="btn flex-grow-1 fw-bold btn-sm rounded-2 bg-white shadow-sm" id="tabLogin">Sign In</button>
+            <button type="button" class="btn flex-grow-1 fw-bold btn-sm rounded-2 text-muted" id="tabRegister">Create Account</button>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label small fw-bold text-muted mb-2">Select Your Role</label>
+            <div class="d-flex gap-2">
+              <button type="button" class="ql-role-pill active" data-role="CUSTOMER">
+                <i class="bi bi-person d-block fs-5 mb-1"></i> Customer
+              </button>
+              <button type="button" class="ql-role-pill" data-role="PROVIDER">
+                <i class="bi bi-briefcase d-block fs-5 mb-1"></i> Provider
+              </button>
+              <button type="button" class="ql-role-pill" data-role="ADMIN" id="adminRoleBtn">
+                <i class="bi bi-shield-lock d-block fs-5 mb-1"></i> Admin
+              </button>
+            </div>
+          </div>
+
+          <div id="authAlert" class="alert alert-danger py-2 px-3 small d-none" role="alert"></div>
+
+          <!-- Login Form -->
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label small fw-semibold">Email Address</label>
+              <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required />
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label small fw-semibold">Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="loginPassword" placeholder="Enter password" required />
+                <button class="btn btn-outline-secondary" type="button" data-toggle-pwd="loginPassword" aria-label="Toggle password">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-ql-primary w-100 py-2 mb-3">
+              Sign In <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+
+            <div class="text-center small text-muted mb-2">— Or try instant one-click demo —</div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-ql-outline flex-grow-1" data-quick-login="CUSTOMER">Customer</button>
+              <button type="button" class="btn btn-sm btn-ql-outline flex-grow-1" data-quick-login="PROVIDER">Provider</button>
+              <button type="button" class="btn btn-sm btn-ql-outline flex-grow-1" data-quick-login="ADMIN">Admin</button>
+            </div>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="d-none" novalidate>
+            <div class="mb-3">
+              <label for="regName" class="form-label small fw-semibold">Full Name</label>
+              <input type="text" class="form-control" id="regName" placeholder="e.g., Arjun Karthik" required />
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="regEmail" class="form-label small fw-semibold">Email Address</label>
+                <input type="email" class="form-control" id="regEmail" placeholder="name@email.com" required />
+              </div>
+              <div class="col-sm-6">
+                <label for="regPhone" class="form-label small fw-semibold">Phone Number</label>
+                <input type="tel" class="form-control" id="regPhone" placeholder="+91 98400 XXXXX" required />
+              </div>
+            </div>
+
+            <!-- Extra Provider Fields -->
+            <div id="providerFields" class="d-none mb-3 p-3 rounded-3 bg-light border">
+              <div class="small fw-bold text-primary mb-2"><i class="bi bi-building me-1"></i>Service Centre Details</div>
+              <div class="mb-2">
+                <input type="text" class="form-control form-control-sm" id="regCentreName" placeholder="Service Centre Name (e.g., Sunrise Clinic)" />
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <select class="form-select form-select-sm" id="regCategory">
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Banking">Banking</option>
+                    <option value="Government">Government</option>
+                    <option value="Salon & Care">Salon &amp; Care</option>
+                    <option value="Electronics">Electronics</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <input type="text" class="form-control form-control-sm" id="regAddress" placeholder="City / Area" />
+                </div>
+              </div>
+              <div class="text-muted mt-2" style="font-size:0.74rem;">New service centres appear in Admin’s pending approval list.</div>
+            </div>
+
+            <div class="mb-3">
+              <label for="regPassword" class="form-label small fw-semibold">Create Password</label>
+              <div class="input-group">
+                <input type="password" class="form-control" id="regPassword" placeholder="Minimum 6 characters" required minlength="6" />
+                <button class="btn btn-outline-secondary" type="button" data-toggle-pwd="regPassword" aria-label="Toggle password">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <div class="ql-progress-light mt-2" style="height:5px;">
+                <div id="pwdStrengthBar" style="height:100%;width:0;transition:all 0.2s;"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-ql-primary w-100 py-2">
+              Create Account <i class="bi bi-check2-circle ms-1"></i>
+            </button>
+          </form>
+        </div>
+
+        <p class="text-center small text-muted mt-3 mb-0">
+          Demo password for all seeded accounts: <code>password123</code>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

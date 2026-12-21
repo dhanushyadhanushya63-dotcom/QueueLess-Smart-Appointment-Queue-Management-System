@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QueueLess – Smart Appointment & Queue Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg ql-navbar py-2">
+    <div class="container">
+      <a class="ql-brand" href="index.html">
+        <span data-ql-logo="36"></span>
+        <span>Queue<span class="ql-brand-accent">Less</span></span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-1 mt-3 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#problem-solution">Solution</a></li>
+          <li class="nav-item"><a class="nav-link" href="#roles">Roles &amp; Modules</a></li>
+          <li class="nav-item"><a class="nav-link" href="#workflow">How It Works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#centres">Live Centres</a></li>
+          <li class="nav-item"><a class="nav-link" href="#architecture">Tech Stack</a></li>
+        </ul>
+        <div class="d-flex flex-wrap gap-2 mt-3 mt-lg-0">
+          <a href="display.html" class="btn btn-ql-outline btn-sm d-inline-flex align-items-center gap-1">
+            <i class="bi bi-tv"></i> TV Display
+          </a>
+          <a href="auth.html" class="btn btn-ql-outline btn-sm">Log In</a>
+          <a href="auth.html?mode=register" class="btn btn-ql-primary btn-sm">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="ql-hero">
+    <div class="ql-hero-grid"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="ql-hero-badge mb-3">
+            <i class="bi bi-stars"></i> Full Stack Web Application
+          </div>
+          <h1 class="mb-3">
+            Smart Appointment &amp;<br />
+            <span class="ql-gradient-text">Queue Management</span><br />
+            System
+          </h1>
+          <p class="ql-hero-sub mb-4">
+            Book appointments. Receive digital tokens. Track queues with less waiting.
+            A centralized platform connecting customers, service providers, and admins in real time.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="customer.html" class="btn btn-ql-cyan btn-lg d-inline-flex align-items-center gap-2">
+              <i class="bi bi-calendar-check"></i> Book Appointment
+            </a>
+            <a href="auth.html" class="btn btn-ql-ghost btn-lg d-inline-flex align-items-center gap-2">
+              <i class="bi bi-box-arrow-in-right"></i> Explore Role Portals
+            </a>
+          </div>
+
+          <div class="d-flex flex-wrap align-items-center gap-3 text-white-50 small pt-2">
+            <span><i class="bi bi-check-circle-fill text-info me-1"></i> Automatic Digital Tokens</span>
+            <span><i class="bi bi-check-circle-fill text-info me-1"></i> Slot Capacity Checks</span>
+            <span><i class="bi bi-check-circle-fill text-info me-1"></i> Live WebSocket Updates</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive Token Preview Card -->
+        <div class="col-lg-5">
+          <div class="ql-ticket-showcase">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div>
+                <div class="small fw-bold text-white" id="heroCentreName">CityCare Multispecialty Clinic</div>
+                <div class="small text-white-50">Live Queue Status · Today</div>
+              </div>
+              <span class="ql-live-pill dark">
+                <span class="ql-live-dot"></span> LIVE
+              </span>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <div class="ql-token-box serving h-100">
+                  <div class="ql-token-label">Now Serving</div>
+                  <div class="ql-token-number" id="heroServingToken">A-014</div>
+                  <div class="small opacity-75 mt-2"><i class="bi bi-door-open me-1"></i>Counter 1</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="ql-token-box h-100">
+                  <div class="ql-token-label text-primary">Your Token</div>
+                  <div class="ql-token-number text-navy" id="heroYourToken">A-018</div>
+                  <div class="small text-muted mt-2" id="heroWaitText">Est. wait ~24 mins</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small text-white-50 mb-1">
+                <span id="heroAheadLabel">3 tokens ahead of you</span>
+                <span id="heroProgressPct">60%</span>
+              </div>
+              <div class="ql-progress">
+                <div class="ql-progress-bar" id="heroProgressBar" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-ql-ghost flex-grow-1" id="heroSimulateCall">
+                <i class="bi bi-megaphone me-1"></i> Simulate Next Token
+              </button>
+              <a href="display.html" class="btn btn-sm btn-light fw-bold px-3">
+                <i class="bi bi-tv me-1"></i> TV View
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Problem & Solution -->
+  <section id="problem-solution" class="ql-section bg-white border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="ql-section-eyebrow">02 · The Problem &amp; Our Solution</span>
+        <h2 class="ql-section-title">Making service-centre visits simpler<br class="d-none d-md-inline" /> and more predictable</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="ql-card p-4 p-md-5 h-100" style="background: #fff7f7; border-color: #fecaca;">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="ql-icon-box ql-icon-red"><i class="bi bi-exclamation-triangle-fill"></i></div>
+              <div>
+                <h3 class="h5 fw-bold mb-0 text-navy">The Problem</h3>
+                <div class="small text-muted">Traditional waiting rooms &amp; manual tokens</div>
+              </div>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+              <li class="d-flex gap-3">
+                <i class="bi bi-x-circle-fill text-danger mt-1"></i>
+                <span>Long and uncertain waiting times for walk-in visitors</span>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="bi bi-x-circle-fill text-danger mt-1"></i>
+                <span>Manual paper token handling causes confusion and skipped turns</span>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="bi bi-x-circle-fill text-danger mt-1"></i>
+                <span>Customers cannot easily track queue progress remotely</span>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="bi bi-x-circle-fill text-danger mt-1"></i>
+                <span>Service providers struggle to coordinate appointments and peak loads</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="ql-card p-4 p-md-5 h-100" style="background: linear-gradient(155deg, #eff6ff 0%, #ecfeff 100%); border-color: #bae6fd;">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="ql-icon-box ql-icon-cyan"><i class="bi bi-patch-check-fill"></i></div>
+              <div>
+                <h3 class="h5 fw-bold mb-0 text-navy">QueueLess Solution</h3>
+                <div class="small text-muted">One centralized smart queue platform</div>
+              </div>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
+              <li class="d-flex gap-3">
+                <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                <span>Find services and book available time slots with live capacity checks</span>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                <span>Receive a unique digital token automatically upon confirmation</span>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                <span>Check live queue position, people ahead, and estimated wait time</span>
+              </li>
+              <li class="d-flex gap-3">
+                <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                <span>Get instant status notifications as the queue moves forward</span>
+              </li>
+            </ul>
+            <div class="rounded-3 p-3 bg-white border border-info-subtle small fw-semibold text-navy">
+              <i class="bi bi-bullseye text-primary me-2"></i>
+              <strong>Goal:</strong> Reduce unnecessary waiting and improve appointment coordination.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Users & Core Modules -->
+  <section id="roles" class="ql-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="ql-section-eyebrow">03 · Users &amp; Core Modules</span>
+        <h2 class="ql-section-title">Three role-based experiences<br class="d-none d-md-inline" /> working together in one app</h2>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <!-- Customer -->
+        <div class="col-lg-4">
+          <div class="ql-card ql-card-hover p-4 h-100 d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="ql-icon-box ql-icon-blue"><i class="bi bi-person-fill"></i></div>
+              <span class="ql-badge ql-badge-waiting">Role 01</span>
+            </div>
+            <h3 class="h5 fw-bold text-navy mb-2">Customer Portal</h3>
+            <p class="small text-muted mb-3">Book slots in seconds and track your digital token from anywhere.</p>
+            <ul class="small text-muted ps-3 mb-4 d-flex flex-column gap-2">
+              <li>Register / log in securely</li>
+              <li>Search centres &amp; services</li>
+              <li>Book or cancel appointments</li>
+              <li>Track live token &amp; booking history</li>
+            </ul>
+            <button type="button" class="btn btn-ql-primary mt-auto w-100" data-demo-role="CUSTOMER">
+              Open Customer Portal <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Provider -->
+        <div class="col-lg-4">
+          <div class="ql-card ql-card-hover p-4 h-100 d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="ql-icon-box ql-icon-cyan"><i class="bi bi-briefcase-fill"></i></div>
+              <span class="ql-badge ql-badge-serving">Role 02</span>
+            </div>
+            <h3 class="h5 fw-bold text-navy mb-2">Service Provider Dashboard</h3>
+            <p class="small text-muted mb-3">Run smooth queues with one-click token calling and slot controls.</p>
+            <ul class="small text-muted ps-3 mb-4 d-flex flex-column gap-2">
+              <li>Manage services &amp; time slots</li>
+              <li>View today’s appointments</li>
+              <li>Call the next token with chime</li>
+              <li>Update queue status (Complete / Skip)</li>
+            </ul>
+            <button type="button" class="btn btn-ql-cyan mt-auto w-100" data-demo-role="PROVIDER">
+              Open Provider Dashboard <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin -->
+        <div class="col-lg-4">
+          <div class="ql-card ql-card-hover p-4 h-100 d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="ql-icon-box ql-icon-purple"><i class="bi bi-shield-lock-fill"></i></div>
+              <span class="ql-badge" style="background:var(--ql-purple-soft);color:var(--ql-purple);">Role 03</span>
+            </div>
+            <h3 class="h5 fw-bold text-navy mb-2">Admin Console</h3>
+            <p class="small text-muted mb-3">Monitor the entire platform, approve centres, and review reports.</p>
+            <ul class="small text-muted ps-3 mb-4 d-flex flex-column gap-2">
+              <li>Manage users &amp; providers</li>
+              <li>Approve pending service centres</li>
+              <li>Monitor live queues across centres</li>
+              <li>View analytics reports &amp; export CSV</li>
+            </ul>
+            <button type="button" class="btn btn-ql-outline mt-auto w-100" data-demo-role="ADMIN">
+              Open Admin Console <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Application Modules Strip -->
+      <div class="ql-card p-4">
+        <div class="small fw-bold text-uppercase text-muted mb-3" style="letter-spacing:0.08em;">Core Application Modules</div>
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-key-fill text-primary fs-5"></i>
+              <div class="fw-bold small text-navy mt-2">Authentication</div>
+              <div class="text-muted" style="font-size:0.78rem;">Sign-up, login &amp; role access</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-calendar2-week-fill text-info fs-5"></i>
+              <div class="fw-bold small text-navy mt-2">Appointment Booking</div>
+              <div class="text-muted" style="font-size:0.78rem;">Date, service &amp; slot selection</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-ticket-perforated-fill text-success fs-5"></i>
+              <div class="fw-bold small text-navy mt-2">Token Management</div>
+              <div class="text-muted" style="font-size:0.78rem;">Unique digital token per booking</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-broadcast text-warning fs-5"></i>
+              <div class="fw-bold small text-navy mt-2">Queue Tracking</div>
+              <div class="text-muted" style="font-size:0.78rem;">Current token, position &amp; ETA</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg">
+            <div class="p-3 rounded-3 bg-light h-100">
+              <i class="bi bi-bell-fill text-danger fs-5"></i>
+              <div class="fw-bold small text-navy mt-2">Alerts &amp; History</div>
+              <div class="text-muted" style="font-size:0.78rem;">Status updates &amp; past records</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How QueueLess Works -->
+  <section id="workflow" class="ql-section bg-white border-top border-bottom">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="ql-section-eyebrow">04 · How QueueLess Works</span>
+        <h2 class="ql-section-title">A simple booking-to-service workflow</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg">
+          <div class="p-3 h-100">
+            <div class="ql-step-num mb-3">01</div>
+            <h4 class="h6 fw-bold text-navy">Choose a Service</h4>
+            <p class="small text-muted mb-0">Customer selects a centre, service, and available time slot.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="p-3 h-100">
+            <div class="ql-step-num mb-3">02</div>
+            <h4 class="h6 fw-bold text-navy">Confirm Booking</h4>
+            <p class="small text-muted mb-0">System checks slot capacity and saves the appointment.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="p-3 h-100">
+            <div class="ql-step-num mb-3">03</div>
+            <h4 class="h6 fw-bold text-navy">Get a Token</h4>
+            <p class="small text-muted mb-0">A unique digital token is generated automatically.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="p-3 h-100">
+            <div class="ql-step-num mb-3">04</div>
+            <h4 class="h6 fw-bold text-navy">Track the Queue</h4>
+            <p class="small text-muted mb-0">Customer sees the current token and people ahead.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg">
+          <div class="p-3 h-100">
+            <div class="ql-step-num mb-3">05</div>
+            <h4 class="h6 fw-bold text-navy">Serve &amp; Complete</h4>
+            <p class="small text-muted mb-0">Provider calls the next token and updates status live.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-4 p-4 text-white d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"
+           style="background: linear-gradient(120deg, var(--ql-navy) 0%, #1d4ed8 100%);">
+        <div>
+          <div class="small text-info fw-bold text-uppercase mb-1" style="letter-spacing:0.08em;">Real-Time Sync Demo</div>
+          <div class="fw-bold">Open Customer Portal, Provider Dashboard &amp; TV Display in separate tabs — calling a token updates every screen instantaneously!</div>
+        </div>
+        <a href="display.html" class="btn btn-ql-cyan text-nowrap">Launch TV Display</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Service Centres -->
+  <section id="centres" class="ql-section">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="ql-section-eyebrow">Live Queue Snapshot</span>
+          <h2 class="ql-section-title mb-0">Approved Service Centres</h2>
+        </div>
+        <a href="customer.html" class="btn btn-ql-outline btn-sm">View All Services <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4" id="landingCentresGrid"></div>
+    </div>
+  </section>
+
+  <!-- Technology Stack & Architecture -->
+  <section id="architecture" class="ql-section bg-white border-top">
+    <div class="container">
+      <div class="text-center mb-5">
+        <span class="ql-section-eyebrow">05 · Technology Stack &amp; Architecture</span>
+        <h2 class="ql-section-title">Layered architecture built for growth</h2>
+      </div>
+      <div class="row g-3 justify-content-center">
+        <div class="col-md-6 col-lg-3">
+          <div class="ql-card p-4 text-center h-100 border-primary">
+            <span class="badge bg-primary mb-2">ACTIVE FRONTEND</span>
+            <h4 class="h6 fw-bold text-navy">Presentation Layer</h4>
+            <p class="small text-muted mb-0">HTML • CSS • JavaScript • Bootstrap 5<br />Responsive pages &amp; dashboards</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ql-card p-4 text-center h-100">
+            <span class="badge bg-secondary-subtle text-dark mb-2">PLANNED API</span>
+            <h4 class="h6 fw-bold text-navy">Backend Layer</h4>
+            <p class="small text-muted mb-0">Java • Spring Boot • Spring Security<br />REST APIs &amp; business logic</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ql-card p-4 text-center h-100">
+            <span class="badge bg-secondary-subtle text-dark mb-2">ORM</span>
+            <h4 class="h6 fw-bold text-navy">Data Access</h4>
+            <p class="small text-muted mb-0">Spring Data JPA • Hibernate<br />Repositories &amp; mapping</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="ql-card p-4 text-center h-100">
+            <span class="badge bg-secondary-subtle text-dark mb-2">DATABASE</span>
+            <h4 class="h6 fw-bold text-navy">MySQL &amp; WebSocket</h4>
+            <p class="small text-muted mb-0">MySQL tables + Spring WebSocket &amp; STOMP live updates</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ql-footer">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+        <div class="col-lg-5">
+          <a class="ql-brand ql-brand-light mb-2" href="index.html">
+            <span data-ql-logo="32"></span>
+            <span>Queue<span class="ql-brand-accent">Less</span></span>
+          </a>
+          <p class="small mt-2 mb-0" style="max-width:360px;">
+            Smart Appointment &amp; Queue Management System. Book appointments, receive digital tokens, and track queues with less waiting.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="fw-bold text-white small mb-2">Portals</div>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="customer.html">Customer Portal</a></li>
+            <li><a href="provider.html">Provider Dashboard</a></li>
+            <li><a href="admin.html">Admin Console</a></li>
+            <li><a href="display.html">TV Display</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="fw-bold text-white small mb-2">Account</div>
+          <ul class="list-unstyled small d-flex flex-column gap-2">
+            <li><a href="auth.html">Sign In</a></li>
+            <li><a href="auth.html?mode=register">Register</a></li>
+            <li><a href="#" id="resetDemoLink">Reset Demo Data</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <div class="fw-bold text-white small mb-2">Demo Credentials</div>
+          <div class="small">Customer: <code>customer@queueless.app</code></div>
+          <div class="small">Provider: <code>provider@queueless.app</code></div>
+          <div class="small">Admin: <code>admin@queueless.app</code></div>
+          <div class="small text-white-50 mt-1">Password: <code>password123</code></div>
+        </div>
+      </div>
+      <div class="pt-3 d-flex flex-wrap justify-content-between small">
+        <span>© 2026 QueueLess – Smart Appointment &amp; Queue Management System</span>
+        <span>Built with HTML • CSS • JavaScript • Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    QLUI.renderBrandLogos();
+
+    function renderLanding() {
+      const state = QLStore.getState();
+      const stats = QLStore.getCentreQueueStats('c-1');
+      const heroServing = document.getElementById('heroServingToken');
+      const heroYour = document.getElementById('heroYourToken');
+      const heroWait = document.getElementById('heroWaitText');
+      const heroAhead = document.getElementById('heroAheadLabel');
+      const heroPct = document.getElementById('heroProgressPct');
+      const heroBar = document.getElementById('heroProgressBar');
+
+      heroServing.textContent = stats.serving ? stats.serving.token : '--';
+      const sampleApt = state.appointments.find(
+        (a) => a.centreId === 'c-1' && a.customerId === 'u-cust-1' && (a.status === 'WAITING' || a.status === 'SERVING')
+      );
+      if (sampleApt) {
+        heroYour.textContent = sampleApt.token;
+        const pos = QLStore.getPositionForAppointment(sampleApt);
+        if (sampleApt.status === 'SERVING') {
+          heroWait.textContent = 'It is your turn now!';
+          heroAhead.textContent = 'Please proceed to Counter 1';
+          heroPct.textContent = '100%';
+          heroBar.style.width = '100%';
+        } else {
+          heroWait.textContent = `Est. wait ~${pos.waitMins} mins`;
+          heroAhead.textContent = `${pos.ahead} token(s) ahead of you`;
+          heroPct.textContent = `${pos.progress}%`;
+          heroBar.style.width = `${pos.progress}%`;
+        }
+      } else {
+        heroYour.textContent = 'A-018';
+        heroWait.textContent = 'Queue caught up';
+        heroAhead.textContent = `${stats.waiting.length} waiting in queue`;
+        heroPct.textContent = '100%';
+        heroBar.style.width = '100%';
+      }
+
+      const approved = state.centres.filter((c) => c.status === 'APPROVED');
+      const grid = document.getElementById('landingCentresGrid');
+      grid.innerHTML = approved.map((c) => {
+        const q = QLStore.getCentreQueueStats(c.id);
+        const svcCount = state.services.filter((s) => s.centreId === c.id && s.active).length;
+        return `
+          <div class="col-md-6 col-xl-3">
+            <div class="ql-card ql-card-hover p-4 h-100 d-flex flex-column">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="ql-badge ql-badge-waiting">${QLUI.escapeHTML(c.category)}</span>
+                <span class="small fw-bold text-warning"><i class="bi bi-star-fill"></i> ${c.rating}</span>
+              </div>
+              <h3 class="h6 fw-bold text-navy mb-1">${QLUI.escapeHTML(c.name)}</h3>
+              <p class="small text-muted mb-3"><i class="bi bi-geo-alt me-1"></i>${QLUI.escapeHTML(c.address)}</p>
+              <div class="rounded-3 p-2 bg-light d-flex justify-content-between align-items-center mb-3 small">
+                <div>
+                  <div class="text-muted" style="font-size:0.7rem;">NOW SERVING</div>
+                  <div class="font-mono-token fw-bold text-primary">${q.serving ? q.serving.token : '—'}</div>
+                </div>
+                <div class="text-end">
+                  <div class="text-muted" style="font-size:0.7rem;">WAITING</div>
+                  <div class="fw-bold text-navy">${q.waiting.length} (~${q.avgWaitMins}m)</div>
+                </div>
+              </div>
+              <a href="customer.html?centre=${encodeURIComponent(c.id)}" class="btn btn-ql-outline btn-sm mt-auto w-100">
+                Book (${svcCount} services)
+              </a>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('heroSimulateCall').addEventListener('click', () => {
+      const res = QLStore.callNextToken('c-1');
+      if (res.next) {
+        QLUI.playChime();
+        QLUI.toast(`Now Serving ${res.next.token}`, 'All open tabs updated in real time.', 'success');
+      } else {
+        QLUI.toast('Queue Empty', 'Resetting demo data or book a new token to continue.', 'info');
+      }
+    });
+
+    document.querySelectorAll('[data-demo-role]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const role = btn.getAttribute('data-demo-role');
+        QLStore.quickLogin(role);
+        const target = role === 'PROVIDER' ? 'provider.html' : role === 'ADMIN' ? 'admin.html' : 'customer.html';
+        window.location.href = target;
+      });
+    });
+
+    document.getElementById('resetDemoLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      QLStore.resetDemoData();
+      QLUI.toast('Demo Data Reset', 'All queues and tokens restored to default.', 'info');
+    });
+
+    QLStore.subscribe(renderLanding);
+    renderLanding();
+  </script>
+</body>
+</html>
