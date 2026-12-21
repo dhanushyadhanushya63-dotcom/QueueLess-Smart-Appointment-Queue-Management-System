@@ -826,3 +826,26 @@ body {
   color: #fff;
   flex-shrink: 0;
 }
+
+/* ---------- Printable Digital Token Receipt ---------- */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #tokenModal,
+  #tokenModal * {
+    visibility: visible;
+  }
+  #tokenModal {
+    position: fixed;
+    inset: 0;
+    background: #fff !important;
+  }
+  #tokenModal .modal-dialog {
+    max-width: 420px;
+    margin: 2rem auto;
+  }
+  #tokenModal .btn {
+    display: none !important;
+  }
+}
