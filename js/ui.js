@@ -161,6 +161,44 @@ window.QLUI = (function () {
     });
   }
 
+  function initThemeToggle() {
+    const THEME_KEY = 'queueless_theme';
+    const apply = (mode) => {
+      if (mode === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      const btn = document.getElementById('qlThemeToggleBtn');
+      if (btn) {
+        btn.innerHTML = mode === 'dark' ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-stars-fill"></i>';
+        btn.title = mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+    };
+
+    const saved = localStorage.getItem(THEME_KEY) || 'light';
+    apply(saved);
+
+    const topbarRight = document.querySelector('.ql-topbar > div:last-child');
+    if (topbarRight && !document.getElementById('qlThemeToggleBtn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'qlThemeToggleBtn';
+      btn.className = 'btn btn-sm btn-ql-outline';
+      btn.setAttribute('aria-label', 'Toggle dark mode');
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(THEME_KEY, next);
+        apply(next);
+      });
+      topbarRight.prepend(btn);
+      apply(saved);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initThemeToggle);
+  } else {
+    initThemeToggle();
+  }
+
   return {
     logoSVG,
     escapeHTML,
@@ -171,6 +209,7 @@ window.QLUI = (function () {
     playChime,
     initSidebarMobile,
     requireRole,
-    renderBrandLogos
+    renderBrandLogos,
+    initThemeToggle
   };
 })();
