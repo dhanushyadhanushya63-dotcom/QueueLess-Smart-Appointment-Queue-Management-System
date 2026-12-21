@@ -849,3 +849,61 @@ body {
     display: none !important;
   }
 }
+
+/* ---------- Dark Mode Theme ---------- */
+[data-theme="dark"] {
+  --ql-bg: #0b1220;
+  --ql-surface: #111c30;
+  --ql-surface-alt: #16233b;
+  --ql-border: #22324f;
+  --ql-border-strong: #31476e;
+  --ql-text: #f1f5f9;
+  --ql-text-muted: #cbd5e1;
+  --ql-text-soft: #94a3b8;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--ql-bg);
+  color: var(--ql-text);
+}
+
+[data-theme="dark"] .ql-topbar,
+[data-theme="dark"] .ql-navbar {
+  background: rgba(17, 28, 48, 0.92);
+  border-color: var(--ql-border);
+}
+
+[data-theme="dark"] .text-navy {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .ql-card,
+[data-theme="dark"] .ql-stat-card,
+[data-theme="dark"] .ql-slot-btn,
+[data-theme="dark"] .modal-content {
+  background: var(--ql-surface);
+  border-color: var(--ql-border);
+  color: var(--ql-text);
+}
+
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .bg-white {
+  background-color: var(--ql-surface-alt) !important;
+  color: var(--ql-text);
+}
+
+[data-theme="dark"] .ql-table tbody td {
+  border-color: var(--ql-border);
+  color: var(--ql-text);
+}
+
+[data-theme="dark"] .ql-table tbody tr:hover {
+  background: var(--ql-surface-alt);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--ql-surface-alt);
+  border-color: var(--ql-border);
+  color: var(--ql-text);
+}
