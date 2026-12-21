@@ -5,7 +5,7 @@
 - [ ] Frontend (HTML/CSS/JS/Bootstrap)
 - [ ] Database SQL (`database/`)
 - [ ] Backend starter (`backend/`)
-- [ ] Documentation (`docs/` / `README.md`)
+- [ ] Documentation (`docs/` / `README.md`) 
 
 ## Verification
 - [ ] Checked JavaScript syntax with `node --check js/*.js`
