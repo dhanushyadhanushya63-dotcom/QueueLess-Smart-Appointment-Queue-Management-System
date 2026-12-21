@@ -20,8 +20,8 @@ Responsive frontend built with **HTML5 • CSS3 • JavaScript • Bootstrap 5**
 No build step required! Just open `index.html` in a browser, **or** serve the folder with any static server (recommended so `BroadcastChannel` real-time cross-tab sync works reliably across every browser):
 
 ```powershell
-# Option 1: Python
-python -m http.server 5500
+# Option 1: Node.js (npx serve)
+npx serve . -l 5500
 
 # Option 2: VS Code Live Server extension
 # Right-click index.html -> "Open with Live Server"
@@ -79,15 +79,22 @@ Suggested REST & STOMP endpoint mapping when connecting your Spring Boot backend
 ├── admin.html
 ├── display.html
 ├── README.md
+├── database/
+│   ├── schema.sql    # MySQL 8 schema for users, centres, services, tokens & alerts
+│   └── seed.sql      # Sample MySQL seed records matching frontend demo
+├── docs/
+│   ├── BACKEND_API_SPEC.md  # REST API & STOMP WebSocket contract
+│   └── DEPLOYMENT.md        # GitHub Pages / Netlify / VS Code guide
 ├── css/
 │   └── styles.css
 └── js/
-    ├── data.js       # Initial seed dataset
-    ├── store.js      # Centralized state, localStorage & cross-tab live sync
-    ├── ui.js         # Brand SVG logo, toasts, badges, audio chime
-    ├── auth.js       # Login & registration controller
-    ├── customer.js   # Customer portal & live tracker controller
-    ├── provider.js   # Provider queue console & service CRUD controller
-    ├── admin.js      # Admin console, SVG charts & CSV export controller
-    └── display.js    # Waiting-room TV display controller
+    ├── data.js        # Initial seed dataset
+    ├── store.js       # Centralized state, localStorage & cross-tab live sync
+    ├── api-adapter.js # Spring Boot REST & STOMP WebSocket client scaffold
+    ├── ui.js          # Brand SVG logo, toasts, badges, audio chime
+    ├── auth.js        # Login & registration controller
+    ├── customer.js    # Customer portal & live tracker controller
+    ├── provider.js    # Provider queue console & service CRUD controller
+    ├── admin.js       # Admin console, SVG charts & CSV export controller
+    └── display.js     # Waiting-room TV display controller
 ```
