@@ -79,6 +79,7 @@ Suggested REST & STOMP endpoint mapping when connecting your Spring Boot backend
 ├── admin.html
 ├── display.html
 ├── README.md
+├── backend/          # Spring Boot 3 starter (Maven, JPA entities, repos, STOMP WS)
 ├── database/
 │   ├── schema.sql    # MySQL 8 schema for users, centres, services, tokens & alerts
 │   └── seed.sql      # Sample MySQL seed records matching frontend demo
