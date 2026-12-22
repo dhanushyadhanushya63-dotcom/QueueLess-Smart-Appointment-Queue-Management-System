@@ -71,5 +71,5 @@ This contract aligns the responsive HTML/CSS/JS frontend (`js/api-adapter.js`) w
 
 | Topic | Payload Trigger | Subscribers |
 | --- | --- | --- |
-| `/topic/queue/{centreId}` | `token_called`, `booking_created`, `booking_cancelled`, `queue_paused` | Customer Live Tracker, Provider Console, TV Display |
+| `/topic/queue/{centreId}` | `token_called`, `booking_created`, `booking_cancelled`, `queue_paused` | Customer Live Tracker, Provider Console, TV Display | 
 | `/user/queue/notifications` | Personal token alerts ("You're next!", "Now serving!") | Authenticated Customer / Provider |
