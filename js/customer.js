@@ -446,6 +446,11 @@
         selectedSlot = null;
         QLUI.playChime();
         document.getElementById('modalTokenNum').textContent = res.appointment.token;
+        const passWrap = document.getElementById('modalQrPass');
+        if (passWrap && window.QLPass) {
+          const passCode = QLPass.buildPassCode(res.appointment.token, res.appointment.date);
+          passWrap.innerHTML = `${QLPass.renderSVG(passCode, 128)}<div class="font-mono-token small text-muted mt-1">${passCode}</div>`;
+        }
         document.getElementById('modalTokenDetails').innerHTML = `
           <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Centre</span><strong>${QLUI.escapeHTML(centre.name)}</strong></div>
           <div class="d-flex justify-content-between py-1 border-bottom"><span class="text-muted">Service</span><strong>${QLUI.escapeHTML(svc.name)}</strong></div>
