@@ -2,7 +2,7 @@
 
 This contract aligns the responsive HTML/CSS/JS frontend (`js/api-adapter.js`) with the planned **Java • Spring Boot • Spring Security • Spring Data JPA • MySQL** backend.
 
-## Base URLs
+## Base URLs 
 - **REST API**: `http://localhost:8080/api`
 - **WebSocket (SockJS + STOMP)**: `http://localhost:8080/ws-queueless`
 - **Auth Header**: `Authorization: Bearer <jwt>`
