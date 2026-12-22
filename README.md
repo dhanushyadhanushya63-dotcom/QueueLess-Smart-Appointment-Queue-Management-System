@@ -99,3 +99,17 @@ Suggested REST & STOMP endpoint mapping when connecting your Spring Boot backend
     ├── admin.js       # Admin console, SVG charts & CSV export controller
     └── display.js     # Waiting-room TV display controller
 ```
+
+## Recent Enhancements
+- Offline SVG Digital Token Pass (`js/qr-pass.js`) in booking confirmation modal
+- 1–5 Star Service Feedback & Rating modal (`js/feedback.js`)
+- Live English / தமிழ் (Tamil) toggle (`js/i18n.js`) on the landing page
+- Dark Mode theme toggle across dashboards
+
+## Team Contributors
+
+| Member | GitHub | Primary Module |
+| --- | --- | --- |
+| **Dhanushya M** | [@dhanushyadhanushya63-dotcom](https://github.com/dhanushyadhanushya63-dotcom) | Frontend UI, Live Queue Sync, TV Display, Docs & Integration |
+| **Devasri** | [@devasri30anandhababu-dotcom](https://github.com/devasri30anandhababu-dotcom) | Spring Boot Backend (`backend/`), Controllers, Security & Queue Service |
+| **Dhivya Murugesan** | [@dhivyamurugesan20](https://github.com/dhivyamurugesan20) | MySQL Database (`database/`), Schema, Seed Data, Views & Indexes |
