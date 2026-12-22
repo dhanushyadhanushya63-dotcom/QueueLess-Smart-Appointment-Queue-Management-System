@@ -25,7 +25,7 @@ This contract aligns the responsive HTML/CSS/JS frontend (`js/api-adapter.js`) w
     "email": "customer@queueless.app",
     "role": "CUSTOMER",
     "status": "ACTIVE"
-  }
+  } 
 }
 ```
 
