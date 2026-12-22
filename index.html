@@ -56,14 +56,14 @@
             <span class="ql-gradient-text">Queue Management</span><br />
             System
           </h1>
-          <p class="ql-hero-sub mb-4">
+          <p class="ql-hero-sub mb-4" data-i18n="tagline">
             Book appointments. Receive digital tokens. Track queues with less waiting.
             A centralized platform connecting customers, service providers, and admins in real time.
           </p>
 
           <div class="d-flex flex-wrap gap-3 mb-4">
             <a href="customer.html" class="btn btn-ql-cyan btn-lg d-inline-flex align-items-center gap-2">
-              <i class="bi bi-calendar-check"></i> Book Appointment
+              <i class="bi bi-calendar-check"></i> <span data-i18n="bookAppointment">Book Appointment</span>
             </a>
             <a href="auth.html" class="btn btn-ql-ghost btn-lg d-inline-flex align-items-center gap-2">
               <i class="bi bi-box-arrow-in-right"></i> Explore Role Portals
@@ -93,14 +93,14 @@
             <div class="row g-3 mb-3">
               <div class="col-6">
                 <div class="ql-token-box serving h-100">
-                  <div class="ql-token-label">Now Serving</div>
+                  <div class="ql-token-label" data-i18n="nowServing">Now Serving</div>
                   <div class="ql-token-number" id="heroServingToken">A-014</div>
                   <div class="small opacity-75 mt-2"><i class="bi bi-door-open me-1"></i>Counter 1</div>
                 </div>
               </div>
               <div class="col-6">
                 <div class="ql-token-box h-100">
-                  <div class="ql-token-label text-primary">Your Token</div>
+                  <div class="ql-token-label text-primary" data-i18n="yourToken">Your Token</div>
                   <div class="ql-token-number text-navy" id="heroYourToken">A-018</div>
                   <div class="small text-muted mt-2" id="heroWaitText">Est. wait ~24 mins</div>
                 </div>
@@ -481,6 +481,7 @@
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/i18n.js"></script>
   <script>
     QLUI.renderBrandLogos();
 
