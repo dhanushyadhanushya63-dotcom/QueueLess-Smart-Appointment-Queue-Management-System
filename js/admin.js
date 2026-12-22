@@ -328,6 +328,14 @@
         <strong>${c.val} (${Math.round((c.val / total) * 100)}%)</strong>
       </div>`).join('');
 
+    const peakWrap = document.getElementById('peakHoursChart');
+    if (peakWrap && window.QLPeakHours) {
+      peakWrap.innerHTML = QLPeakHours.renderSVG(null, 620, 190);
+      const best = QLPeakHours.findBestSlot(null);
+      const badge = document.getElementById('bestSlotBadge');
+      if (badge && best) badge.textContent = `Best slot: ${best.slot} (${best.count} booked)`;
+    }
+
     document.getElementById('reportsSummaryBody').innerHTML = state.centres.map((c) => {
       const appts = state.appointments.filter((a) => a.centreId === c.id);
       return `

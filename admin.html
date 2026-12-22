@@ -228,6 +228,17 @@
             </div>
           </div>
 
+          <div class="ql-card p-4 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <h2 class="h6 fw-bold text-navy mb-0">Peak Hours &amp; Slot Load</h2>
+                <div class="small text-muted">Active bookings by time slot across all centres</div>
+              </div>
+              <span class="ql-badge ql-badge-approved" id="bestSlotBadge">Best slot: —</span>
+            </div>
+            <div id="peakHoursChart"></div>
+          </div>
+
           <div class="ql-card p-4">
             <div class="d-flex justify-content-between align-items-center mb-3">
               <h2 class="h6 fw-bold text-navy mb-0">Centre Load &amp; Performance Summary</h2>
@@ -260,6 +271,7 @@
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/peak-hours.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>
