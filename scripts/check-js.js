@@ -3,6 +3,7 @@
  * Usage: node scripts/check-js.js
  */
 
+
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
