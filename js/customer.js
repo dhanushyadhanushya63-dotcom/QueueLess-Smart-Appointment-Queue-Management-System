@@ -530,7 +530,9 @@
               ? `<button type="button" class="btn btn-sm btn-outline-danger" data-cancel-apt="${a.id}">Cancel</button>`
               : a.status === 'SERVING'
                 ? `<button type="button" class="btn btn-sm btn-primary" data-track-now="1">Track</button>`
-                : `<span class="small text-muted">—</span>`}
+                : a.status === 'COMPLETED'
+                  ? `<button type="button" class="btn btn-sm btn-outline-warning" data-rate-apt="${a.id}">${(() => { const fb = QLStore.getFeedbackForAppointment(a.id); return fb ? '★ ' + fb.rating + '/5' : '<i class="bi bi-star me-1"></i>Rate'; })()}</button>`
+                  : `<span class="small text-muted">—</span>`}
           </td>
         </tr>`;
     }).join('');
@@ -538,6 +540,11 @@
     bindCancelButtons(tbody);
     tbody.querySelectorAll('[data-track-now]').forEach((b) => {
       b.addEventListener('click', () => switchView('tracker'));
+    });
+    tbody.querySelectorAll('[data-rate-apt]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (window.QLFeedback) QLFeedback.openModal(b.getAttribute('data-rate-apt'), user.id);
+      });
     });
   }
 
