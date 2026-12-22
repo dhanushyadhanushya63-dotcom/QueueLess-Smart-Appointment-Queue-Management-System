@@ -89,6 +89,13 @@
     QLUI.toast(res.paused ? 'Queue Paused' : 'Queue Resumed', res.paused ? 'Customers see paused status live.' : 'Queue is accepting calls again.', res.paused ? 'warning' : 'success');
   });
 
+  const printBtn = document.getElementById('printSummaryBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      if (window.QLPrintSummary) QLPrintSummary.printCentreReport(activeCentreId);
+    });
+  }
+
   document.getElementById('walkInForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('walkInName').value.trim();
