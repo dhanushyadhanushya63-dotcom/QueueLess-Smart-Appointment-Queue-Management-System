@@ -459,6 +459,18 @@
         const modal = new bootstrap.Modal(document.getElementById('tokenModal'));
         modal.show();
         document.getElementById('modalTrackBtn').onclick = () => switchView('tracker');
+        const calBtn = document.getElementById('modalCalendarBtn');
+        if (calBtn && window.QLCalendar) {
+          calBtn.onclick = () => QLCalendar.download({
+            token: res.appointment.token,
+            serviceName: svc.name,
+            centreName: centre.name,
+            address: centre.address,
+            date: res.appointment.date,
+            slot: res.appointment.slot,
+            durationMins: svc.durationMins
+          });
+        }
       });
     }
   }
