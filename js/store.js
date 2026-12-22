@@ -503,6 +503,45 @@ window.QLStore = (function () {
     return { ok: true };
   }
 
+  /* ---------- Feedback & Ratings ---------- */
+  function submitFeedback({ appointmentId, rating, comment, userId }) {
+    const state = getState();
+    const apt = state.appointments.find((a) => a.id === appointmentId);
+    if (!apt) return { ok: false, error: 'Appointment not found.' };
+    const safeRating = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+    if (!Array.isArray(state.feedbacks)) state.feedbacks = [];
+    const existing = state.feedbacks.find((f) => f.appointmentId === appointmentId);
+    if (existing) {
+      existing.rating = safeRating;
+      existing.comment = (comment || '').trim();
+      existing.updatedAt = new Date().toISOString();
+    } else {
+      state.feedbacks.push({
+        id: 'fb-' + Date.now(),
+        appointmentId,
+        centreId: apt.centreId,
+        userId: userId || apt.customerId,
+        rating: safeRating,
+        comment: (comment || '').trim(),
+        createdAt: new Date().toISOString()
+      });
+    }
+    // Recalculate centre rating smoothly
+    const centre = state.centres.find((c) => c.id === apt.centreId);
+    const cFeedbacks = state.feedbacks.filter((f) => f.centreId === apt.centreId);
+    if (centre && cFeedbacks.length) {
+      const avg = cFeedbacks.reduce((sum, f) => sum + f.rating, 0) / cFeedbacks.length;
+      centre.rating = Number(avg.toFixed(1));
+    }
+    saveState(state, 'feedback_submitted', { centreId: apt.centreId });
+    return { ok: true };
+  }
+
+  function getFeedbackForAppointment(appointmentId) {
+    const state = getState();
+    return (state.feedbacks || []).find((f) => f.appointmentId === appointmentId) || null;
+  }
+
   return {
     CONFIG,
     subscribe,
@@ -527,6 +566,8 @@ window.QLStore = (function () {
     toggleServiceActive,
     updateServiceCapacity,
     setCentreStatus,
-    setUserStatus
+    setUserStatus,
+    submitFeedback,
+    getFeedbackForAppointment
   };
 })();
