@@ -5,16 +5,31 @@
 (function () {
   QLUI.renderBrandLogos();
 
-  let soundEnabled = true;
   let lastFlashedCentre = null;
 
   const soundBtn = document.getElementById('soundToggleBtn');
-  soundBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    soundBtn.innerHTML = soundEnabled
+  const presetSel = document.getElementById('soundPresetSelect');
+  const renderSoundUI = () => {
+    const prefs = window.QLAudio ? QLAudio.getPrefs() : { muted: false, preset: 'classic' };
+    soundBtn.innerHTML = !prefs.muted
       ? '<i class="bi bi-volume-up-fill me-1"></i> Sound On'
       : '<i class="bi bi-volume-mute-fill me-1"></i> Muted';
+    if (presetSel) presetSel.value = prefs.preset;
+  };
+  renderSoundUI();
+
+  soundBtn.addEventListener('click', () => {
+    if (window.QLAudio) QLAudio.toggleMute();
+    renderSoundUI();
   });
+  if (presetSel) {
+    presetSel.addEventListener('change', () => {
+      if (window.QLAudio) {
+        QLAudio.savePrefs({ preset: presetSel.value });
+        QLAudio.playAlert();
+      }
+    });
+  }
 
   function updateClock() {
     const now = new Date();
@@ -79,7 +94,8 @@
   QLStore.subscribe((state, reason, payload) => {
     if (reason === 'token_called' && payload) {
       lastFlashedCentre = payload.centreId;
-      if (soundEnabled) QLUI.playChime();
+      if (window.QLAudio) QLAudio.playAlert();
+      else QLUI.playChime();
     }
     renderTV(state);
   });
