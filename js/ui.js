@@ -4,6 +4,7 @@
  * status badge renderers, and dashboard shell helpers.
  */
 
+
 window.QLUI = (function () {
   function logoSVG(size = 36) {
     return `
